@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="settings.title">Settings</title>
+  <meta name="theme-color" content="#e7ecf1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Taskly">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+</head>
+<body data-page="settings">
+  <div class="page">
+    <div class="page-top">
+      <a class="icon-btn" href="app.html" data-i18n-aria="common.back"><span data-icon="back"></span></a>
+      <h1 data-i18n="settings.title">Settings</h1>
+    </div>
+    <div class="page-body">
+      <div class="form-error" id="pageError" role="alert" hidden></div>
+
+      <section class="section">
+        <h2 data-i18n="settings.appearance">Appearance</h2>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.theme">Theme</div></div><select class="input" id="theme"></select></div>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.language">Language</div></div><select class="input" id="language"></select></div>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="settings.time">Date &amp; time</h2>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.timeFormat">Time format</div></div><select class="input" id="timeFormat"></select></div>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.firstDay">First day of week</div></div><select class="input" id="firstDay"></select></div>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="tasks.title">Tasks</h2>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.sortOrder">Default sort order</div></div><select class="input" id="sortOrder"></select></div>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.scrollRepeated">Scroll to repeated task</div><div class="d" data-i18n="settings.scrollRepeatedHint">After completing a repeating task, jump to its next occurrence</div></div><label class="switch"><input type="checkbox" id="scrollToRepeated"><span></span></label></div>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="settings.notifications">Notifications</h2>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.notifEnable">Task reminders</div><div class="d" data-i18n="settings.notifEnableHint">Get a notification when a task is due</div></div><label class="switch"><input type="checkbox" id="notificationsEnabled"><span></span></label></div>
+        <div class="notice" id="notifStatus"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="enablePushBtn" type="button" data-i18n="settings.enablePush">Turn on notifications on this device</button>
+          <button class="btn btn-ghost" id="testPushBtn" type="button" data-i18n="settings.testNotif">Send test notification</button>
+        </div>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.sound">Sound</div></div><label class="switch"><input type="checkbox" id="soundEnabled"><span></span></label></div>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.voice">Read reminders aloud</div></div><label class="switch"><input type="checkbox" id="voiceEnabled"><span></span></label></div>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.vibration">Vibration</div></div><select class="input" id="vibrationLevel"></select></div>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.summary">Day summary</div><div class="d" data-i18n="settings.summaryHint">A notification listing today's tasks at a time you choose</div></div><label class="switch"><input type="checkbox" id="daySummaryEnabled"><span></span></label></div>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.summaryTime">Summary time</div></div><input class="input" type="time" id="daySummaryTime"></div>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="settings.data">Backup &amp; restore</h2>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.backup">Download backup</div><div class="d" data-i18n="settings.backupHint">Saves all your lists and tasks as a JSON file</div></div><button class="btn btn-ghost" id="backupBtn" type="button" data-i18n="settings.backup">Download backup</button></div>
+        <div class="setting"><div class="info"><div class="t" data-i18n="settings.restore">Restore from file</div><div class="d" data-i18n="settings.restoreHint">Replaces your current lists and tasks with the backup</div></div><button class="btn btn-ghost" id="restoreBtn" type="button" data-i18n="settings.restore">Restore from file</button><input type="file" id="restoreFile" accept="application/json,.json" hidden></div>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="settings.about">About</h2>
+        <div class="setting"><div class="info"><div class="t"><span data-i18n="app.name">Taskly</span> · <span data-i18n="settings.version">Version</span> <span id="appVersion"></span></div><div class="d" data-i18n="settings.aboutText">Taskly keeps your tasks safe in your own database. No ads, no tracking.</div></div></div>
+      </section>
+    </div>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

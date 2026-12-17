@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Taskly logo">
+  <!-- ink-navy badge -->
+  <rect width="512" height="512" rx="128" fill="#101a2e"/>
+  <!-- highlighter swipe behind the check -->
+  <rect x="84" y="268" width="330" height="92" rx="20" transform="rotate(-9 249 314)" fill="#ffc628"/>
+  <!-- bold checkmark -->
+  <path d="M118 272 L204 358 L350 214" fill="none" stroke="#f6f8fa" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- small bell accent -->
+  <circle cx="408" cy="108" r="48" fill="#ffc628"/>
+  <path d="M408 80 c-16 0 -26 11 -26 27 v16 l-9 11 h70 l-9 -11 v-16 c0 -16 -10 -27 -26 -27 z" fill="#101a2e"/>
+  <circle cx="408" cy="145" r="7" fill="#101a2e"/>
+</svg>

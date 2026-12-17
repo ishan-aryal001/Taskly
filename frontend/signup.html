@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="auth.signupButton">Create account</title>
+  <meta name="theme-color" content="#e7ecf1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Taskly">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+</head>
+<body class="auth-page" data-page="signup">
+  <div class="auth-split">
+  <aside class="auth-art" aria-hidden="true">
+    <div class="art-brand"><img src="assets/logo.svg" alt="" width="38" height="38"><span data-i18n="app.name">Taskly</span></div>
+    <ul class="art-list">
+      <li class="done"><i class="box"></i><span data-i18n="demo.row1">Send the invoice</span></li>
+      <li><i class="box"></i><span data-i18n="demo.row2">Buy rice and dal</span></li>
+      <li><i class="box"></i><span data-i18n="demo.row3">Call Aama</span></li>
+    </ul>
+    <p class="art-tag" data-i18n="auth.tagline">Write it down. We'll remind you.</p>
+  </aside>
+  <main class="auth-card">
+    <div class="auth-top">
+      <div class="brand"><img src="assets/logo.svg" alt="" width="40" height="40"><span data-i18n="app.name">Taskly</span></div>
+      
+    </div>
+    <h1 data-i18n="auth.signupTitle">Create your account</h1>
+    <p class="sub" data-i18n="auth.signupSubtitle">It only takes a minute</p>
+    <form id="signupForm" novalidate>
+      <div class="form-error" role="alert" hidden></div>
+      <div class="field">
+        <label for="name" data-i18n="auth.name">Full name</label>
+        <input class="input" type="text" id="name" name="name" autocomplete="name" maxlength="80">
+        <div class="field-error" data-error-for="name"></div>
+      </div>
+      <div class="field">
+        <label for="email" data-i18n="auth.email">Email</label>
+        <input class="input" type="email" id="email" name="email" autocomplete="email">
+        <div class="field-error" data-error-for="email"></div>
+      </div>
+      <div class="field">
+        <label for="phone" data-i18n="auth.phone">Phone number</label>
+        <div class="phone-row">
+          <div id="countryPicker"></div>
+          <input class="input" type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel-national">
+        </div>
+        <div class="field-error" data-error-for="phone"></div>
+      </div>
+      <div class="field">
+        <label for="password" data-i18n="auth.password">Password</label>
+        <div class="pw-wrap" id="pwWrap">
+          <input class="input" type="password" id="password" name="password" autocomplete="new-password">
+          <button type="button" class="pw-toggle"></button>
+        </div>
+        <div class="strength" id="strength"><div class="strength-bar"><i></i></div><span class="strength-label"></span></div>
+        <div class="hint" data-i18n="auth.passwordHint">At least 8 characters with a letter and a number</div>
+        <div class="field-error" data-error-for="password"></div>
+      </div>
+      <div class="field">
+        <label for="confirmPassword" data-i18n="auth.confirmPassword">Confirm password</label>
+        <div class="pw-wrap" id="pw2Wrap">
+          <input class="input" type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password">
+          <button type="button" class="pw-toggle"></button>
+        </div>
+        <div class="field-error" data-error-for="confirmPassword"></div>
+      </div>
+      <div class="field">
+        <label for="language" data-i18n="auth.language">Language</label>
+        <select class="input" id="language" name="language"></select>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" data-i18n="auth.signupButton">Create account</button>
+    </form>
+    <p class="auth-foot"><span data-i18n="auth.haveAccount">Already have an account?</span> <a href="login.html" data-i18n="auth.loginLink">Log in</a></p>
+  </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.18/bundle/libphonenumber-min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/countries.js"></script>
+</body>
+</html>

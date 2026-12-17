@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="profile.title">Profile</title>
+  <meta name="theme-color" content="#e7ecf1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Taskly">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+</head>
+<body data-page="profile">
+  <div class="page">
+    <div class="page-top">
+      <a class="icon-btn" href="app.html" data-i18n-aria="common.back"><span data-icon="back"></span></a>
+      <h1 data-i18n="profile.title">Profile</h1>
+    </div>
+    <div class="page-body">
+      <section class="section">
+        <h2 data-i18n="profile.info">Your details</h2>
+        <form id="infoForm" novalidate style="padding-top:8px">
+          <div class="form-error" role="alert" hidden></div>
+          <div class="field">
+            <label for="name" data-i18n="auth.name">Full name</label>
+            <input class="input" type="text" id="name" name="name" maxlength="80" autocomplete="name">
+            <div class="field-error" data-error-for="name"></div>
+          </div>
+          <div class="field">
+            <label for="email" data-i18n="auth.email">Email</label>
+            <input class="input" type="email" id="email" name="email" autocomplete="email">
+            <div class="field-error" data-error-for="email"></div>
+          </div>
+          <div class="field">
+            <label for="phone" data-i18n="auth.phone">Phone number</label>
+            <div class="phone-row"><div id="countryPicker"></div><input class="input" type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel-national"></div>
+            <div class="field-error" data-error-for="phone"></div>
+          </div>
+          <div class="field">
+            <label for="language" data-i18n="auth.language">Language</label>
+            <select class="input" id="language" name="language"></select>
+          </div>
+          <button class="btn btn-primary" type="submit" data-i18n="profile.saveInfo">Save changes</button>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="profile.passwordSection">Change password</h2>
+        <form id="passwordForm" novalidate style="padding-top:8px">
+          <div class="form-error" role="alert" hidden></div>
+          <div class="field">
+            <label for="currentPassword" data-i18n="profile.currentPassword">Current password</label>
+            <div class="pw-wrap" id="pwCurWrap"><input class="input" type="password" id="currentPassword" name="currentPassword" autocomplete="current-password"><button type="button" class="pw-toggle"></button></div>
+            <div class="field-error" data-error-for="currentPassword"></div>
+          </div>
+      <div class="field">
+        <label for="newPassword" data-i18n="profile.newPassword">New password</label>
+        <div class="pw-wrap" id="pwWrap">
+          <input class="input" type="password" id="newPassword" name="newPassword" autocomplete="new-password">
+          <button type="button" class="pw-toggle"></button>
+        </div>
+        <div class="strength" id="strength"><div class="strength-bar"><i></i></div><span class="strength-label"></span></div>
+        <div class="hint" data-i18n="auth.passwordHint">At least 8 characters with a letter and a number</div>
+        <div class="field-error" data-error-for="newPassword"></div>
+      </div>
+          <button class="btn btn-primary" type="submit" data-i18n="profile.passwordSection">Change password</button>
+        </form>
+      </section>
+
+      <section class="section danger-zone">
+        <h2 data-i18n="profile.danger">Danger zone</h2>
+        <p class="hint" style="font-size:.92rem" data-i18n="profile.deleteWarning">Deleting your account permanently removes your tasks and lists. This cannot be undone.</p>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="logoutBtn" type="button" data-i18n="profile.logout">Log out</button>
+          <button class="btn btn-danger" id="deleteBtn" type="button" data-i18n="profile.deleteButton">Delete my account</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div id="modalRoot"></div>
+  <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.18/bundle/libphonenumber-min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/countries.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

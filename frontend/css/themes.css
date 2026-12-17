@@ -1,0 +1,56 @@
+/* Colour tokens. Light = "fog": cool blue-grey paper, navy ink. Dark = "night shift": deep navy.
+   The highlighter yellow (--marker) is the one signature colour: it marks today, finished work and the + button. */
+:root,
+:root[data-theme='light'] {
+  --bg: #e7ecf1;
+  --surface: #f6f8fa;
+  --raised: #ffffff;
+  --hover: rgba(16, 26, 46, 0.05);
+  --text: #101a2e;
+  --muted: #566178;
+  --line: rgba(16, 26, 46, 0.13);
+  --line-strong: rgba(16, 26, 46, 0.34);
+  --accent: #2a47d6;
+  --primary-bg: #101a2e;
+  --primary-text: #f6f8fa;
+  --marker: #ffc628;
+  --marker-ink: #101a2e;
+  --marker-soft: rgba(255, 198, 40, 0.62);
+  --alert: #b8300f;
+  --alert-bg: rgba(184, 48, 15, 0.09);
+  --ok: #1b7550;
+  --input-bg: #ffffff;
+  --overlay: rgba(16, 26, 46, 0.5);
+  --shadow: 0 18px 50px rgba(16, 26, 46, 0.22);
+  --art-bg: #101a2e;
+  --art-text: #f1f4f8;
+  --focus: #2a47d6;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0d1523;
+  --surface: #131d2e;
+  --raised: #1a2538;
+  --hover: rgba(233, 238, 246, 0.06);
+  --text: #e9eef6;
+  --muted: #9aa7bd;
+  --line: rgba(233, 238, 246, 0.12);
+  --line-strong: rgba(233, 238, 246, 0.34);
+  --accent: #9db3ff;
+  --primary-bg: #ffc628;
+  --primary-text: #101a2e;
+  --marker: #ffc628;
+  --marker-ink: #101a2e;
+  --marker-soft: rgba(255, 198, 40, 0.34);
+  --alert: #ff9272;
+  --alert-bg: rgba(255, 146, 114, 0.12);
+  --ok: #6fd6a6;
+  --input-bg: #0f1828;
+  --overlay: rgba(3, 7, 14, 0.7);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  --art-bg: #09101b;
+  --art-text: #e9eef6;
+  --focus: #9db3ff;
+  color-scheme: dark;
+}

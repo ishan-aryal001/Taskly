@@ -1,0 +1,32 @@
+# Render "Blueprint": lets you create the backend from this repository in one click
+# (Render dashboard -> New -> Blueprint -> pick your GitHub repo).
+services:
+  - type: web
+    name: taskly-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20
+      # The sync:false values below are typed into the Render dashboard (they are secrets, so they are not stored in git).
+      - key: MONGO_URI          # MongoDB Atlas connection string, with /todo-app before the ?
+        sync: false
+      - key: FRONTEND_URL       # your Vercel address, e.g. https://taskly.vercel.app  (no trailing slash)
+        sync: false
+      - key: VAPID_PUBLIC_KEY   # from: npm run generate-keys
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT      # mailto:you@example.com
+        sync: false
+      - key: JWT_SECRET         # Render creates a long random value for you
+        generateValue: true
+      - key: KEEP_AWAKE         # the server pings itself every 10 min so reminders keep working on the free plan
+        value: "true"
